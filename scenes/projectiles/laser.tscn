@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://c72tylwc2tsqx"]
+
+[ext_resource type="Script" path="res://scripts/projectiles/laser.gd" id="1_ejkwh"]
+[ext_resource type="Texture2D" uid="uid://di2py01i03mq" path="res://assets/projectiles/laser.png" id="1_n5gd5"]
+[ext_resource type="Texture2D" uid="uid://bo620tywtxyr7" path="res://assets/projectiles/laser_aim.png" id="2_xej6w"]
+
+[node name="Laser" type="Node2D" groups=["BossProj"]]
+script = ExtResource("1_ejkwh")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 425)
+rotation = 1.5708
+texture = ExtResource("1_n5gd5")
+
+[node name="LaserAim" type="Sprite2D" parent="."]
+position = Vector2(0, 425)
+rotation = 1.5708
+texture = ExtResource("2_xej6w")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D"]
+build_mode = 1
+polygon = PackedVector2Array(0, 0, -16, 64, -16, 128, -24, 192, -24, 256, -24, 320, -24, 384, -24, 448, -24, 512, -24, 576, -24, 640, -16, 704, -16, 768, 0, 848, 16, 768, 24, 704, 24, 640, 32, 576, 32, 512, 32, 448, 32, 384, 32, 320, 24, 256, 24, 192, 24, 128, 16, 64)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="LaserDuration" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="LaserDuration" to="." method="_on_laser_duration_timeout"]

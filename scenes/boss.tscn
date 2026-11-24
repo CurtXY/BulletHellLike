@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://cmmjow55y5ycp"]
+
+[ext_resource type="Texture2D" uid="uid://dklh7h1ry6eyk" path="res://assets/Player.png" id="1_on2wd"]
+[ext_resource type="Script" path="res://scripts/boss.gd" id="1_ynwk3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vwjyw"]
+radius = 15.0083
+
+[node name="Boss" type="Node2D" groups=["Boss"]]
+scale = Vector2(4, 4)
+script = ExtResource("1_ynwk3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_on2wd")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_vwjyw")
+
+[node name="Rotater" type="Node2D" parent="."]
+
+[node name="Rotater2" type="Node2D" parent="."]
+
+[node name="FlowerRotater" type="Node2D" parent="."]
+
+[node name="LaserRotater" type="Node2D" parent="."]
+
+[node name="AttackTimer" type="Timer" parent="."]
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

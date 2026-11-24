@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgynlwjpn8fbt"]
+
+[ext_resource type="Script" path="res://scripts/projectiles/phase2spellcard_proj.gd" id="1_hlqdf"]
+[ext_resource type="Texture2D" uid="uid://bqwa22eihw6sw" path="res://assets/projectiles/proj_boule.png" id="2_rump7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7p0un"]
+radius = 3.0
+height = 12.0
+
+[node name="phase2spellcardProj" type="Node2D" groups=["BossProj"]]
+script = ExtResource("1_hlqdf")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_rump7")
+flip_v = true
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_7p0un")
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

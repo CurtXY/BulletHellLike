@@ -1,0 +1,398 @@
+[gd_scene load_steps=15 format=3 uid="uid://cumfeuc3yn621"]
+
+[ext_resource type="PackedScene" uid="uid://bqxtrrk06v0p4" path="res://scenes/player.tscn" id="1_qavel"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_w35u2"]
+[ext_resource type="Texture2D" uid="uid://dcwknewfft8ve" path="res://assets/Terrain.png" id="2_2inva"]
+[ext_resource type="PackedScene" uid="uid://cmmjow55y5ycp" path="res://scenes/boss.tscn" id="2_bhmny"]
+[ext_resource type="Texture2D" uid="uid://duplhxuhebqah" path="res://assets/Frame.png" id="3_8b7fi"]
+[ext_resource type="Script" path="res://scripts/BossManager.gd" id="5_svijh"]
+[ext_resource type="Texture2D" uid="uid://cjueiafl5xr4q" path="res://assets/bosslife.png" id="6_12fps"]
+[ext_resource type="FontFile" uid="uid://cofvm2ukypl4w" path="res://assets/ZhiMangXing-Regular.ttf" id="7_2ew0v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8e2y"]
+size = Vector2(960, 930)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wgcmp"]
+font = ExtResource("7_2ew0v")
+font_size = 60
+font_color = Color(0.0214346, 0.0214346, 0.0214346, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qoq7k"]
+font = ExtResource("7_2ew0v")
+font_size = 100
+font_color = Color(0.650531, 0, 0.137446, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_eg2mp"]
+font = ExtResource("7_2ew0v")
+font_size = 180
+font_color = Color(0.984314, 0.960784, 0.290196, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b2vsh"]
+font = ExtResource("7_2ew0v")
+font_size = 30
+font_color = Color(4.81308e-06, 0.672868, 0.463935, 1)
+outline_size = 5
+outline_color = Color(0.0110876, 0.0110876, 0.0110876, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_avt6m"]
+font = ExtResource("7_2ew0v")
+font_size = 30
+font_color = Color(0.593243, 0.0976347, 0, 1)
+outline_size = 5
+outline_color = Color(0.217771, 0.00629856, 0.00729037, 1)
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_w35u2")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(600, 455)
+shape = SubResource("RectangleShape2D_d8e2y")
+
+[node name="Terrain" type="StaticBody2D" parent="."]
+collision_layer = 3
+collision_mask = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Terrain"]
+position = Vector2(604, 452)
+texture = ExtResource("2_2inva")
+
+[node name="Frame" type="Sprite2D" parent="Terrain"]
+z_index = 5
+position = Vector2(600, 448)
+texture = ExtResource("3_8b7fi")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Terrain"]
+position = Vector2(2.69307, 0)
+scale = Vector2(1.01382, 1)
+build_mode = 1
+polygon = PackedVector2Array(186.726, 40, 999.494, 40, 999.494, 864, 186.726, 864)
+
+[node name="Player" parent="." instance=ExtResource("1_qavel")]
+position = Vector2(616, 776)
+motion_mode = 1
+
+[node name="Boss" parent="." instance=ExtResource("2_bhmny")]
+z_index = 5
+position = Vector2(616, 128)
+
+[node name="BossManager" type="Node" parent="."]
+script = ExtResource("5_svijh")
+
+[node name="attack3" type="Timer" parent="BossManager"]
+wait_time = 6.0
+
+[node name="attack4" type="Timer" parent="BossManager"]
+wait_time = 1.5
+
+[node name="ManagerTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BossHealthBars" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 248.0
+offset_top = 40.0
+offset_right = 288.0
+offset_bottom = 80.0
+
+[node name="BossHealthBar1" type="ProgressBar" parent="CanvasLayer/BossHealthBars"]
+modulate = Color(0.231373, 0.980392, 0.0470588, 1)
+self_modulate = Color(0.980392, 0.980392, 0.980392, 0.988235)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -40.0
+offset_top = 13.0
+offset_right = 704.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+step = 1.0
+value = 50.0
+show_percentage = false
+
+[node name="BossHealthBar2" type="ProgressBar" parent="CanvasLayer/BossHealthBars"]
+visible = false
+modulate = Color(0.0705882, 0.988235, 0.980392, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 13.0
+offset_right = 696.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+step = 1.0
+value = 50.0
+show_percentage = false
+
+[node name="BossHealthBar3" type="ProgressBar" parent="CanvasLayer/BossHealthBars"]
+visible = false
+modulate = Color(0.341826, 0.00104424, 0.82583, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 13.0
+offset_right = 696.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+step = 1.0
+value = 50.0
+show_percentage = false
+
+[node name="BossHealthBar4" type="ProgressBar" parent="CanvasLayer/BossHealthBars"]
+visible = false
+modulate = Color(0.907755, 0, 0.06438, 1)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -32.0
+offset_top = 13.0
+offset_right = 704.0
+offset_bottom = 40.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+min_value = 1.0
+step = 1.0
+value = 50.0
+show_percentage = false
+
+[node name="BossLife" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 192.0
+offset_top = 88.0
+offset_right = 384.0
+offset_bottom = 168.0
+theme_override_constants/separation = 4
+
+[node name="1" type="TextureRect" parent="CanvasLayer/BossLife"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="2" type="TextureRect" parent="CanvasLayer/BossLife"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="3" type="TextureRect" parent="CanvasLayer/BossLife"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="4" type="TextureRect" parent="CanvasLayer/BossLife"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer"]
+offset_left = 880.0
+offset_top = 88.0
+offset_right = 974.0
+offset_bottom = 158.0
+text = "5:00"
+label_settings = SubResource("LabelSettings_wgcmp")
+
+[node name="Timer" type="Timer" parent="CanvasLayer"]
+wait_time = 300.0
+one_shot = true
+autostart = true
+
+[node name="GameOverScreen" type="Control" parent="CanvasLayer"]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/GameOverScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.5
+offset_top = -257.0
+offset_right = 200.5
+offset_bottom = 257.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverScreen/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 151.0
+grow_horizontal = 2
+text = "Game Over"
+label_settings = SubResource("LabelSettings_qoq7k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Restart" type="Button" parent="CanvasLayer/GameOverScreen/Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.5
+offset_top = -34.5
+offset_right = 73.5
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Restart"
+
+[node name="RageQuit" type="Button" parent="CanvasLayer/GameOverScreen/Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.351621
+anchor_top = 0.657272
+anchor_right = 0.653367
+anchor_bottom = 0.772058
+offset_left = -2.0
+offset_top = 0.161957
+offset_right = 6.0
+offset_bottom = 8.16196
+grow_horizontal = 2
+grow_vertical = 2
+text = "Rage Quit (You Noob ...)"
+metadata/_edit_use_anchors_ = true
+
+[node name="VictoryScreen" type="Control" parent="CanvasLayer"]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/VictoryScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -352.0
+offset_top = -130.0
+offset_right = 360.0
+offset_bottom = 142.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VictoryScreen/Panel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 272.0
+grow_horizontal = 2
+text = "Victory"
+label_settings = SubResource("LabelSettings_eg2mp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HitsLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.784
+anchor_top = 0.847
+anchor_right = 0.784
+anchor_bottom = 0.847
+offset_left = -740.8
+offset_top = 37.7
+offset_right = -678.8
+offset_bottom = 77.7
+grow_horizontal = 0
+grow_vertical = 0
+text = "Player"
+label_settings = SubResource("LabelSettings_b2vsh")
+vertical_alignment = 1
+
+[node name="BombLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.784
+anchor_top = 0.847
+anchor_right = 0.784
+anchor_bottom = 0.847
+offset_left = -740.8
+offset_top = 69.7
+offset_right = -678.8
+offset_bottom = 109.7
+grow_horizontal = 0
+grow_vertical = 0
+text = "Bombs"
+label_settings = SubResource("LabelSettings_avt6m")
+vertical_alignment = 1
+
+[node name="PlayerLives" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 264.0
+offset_top = 808.0
+offset_right = 404.0
+offset_bottom = 840.0
+scale = Vector2(0.75, 0.75)
+theme_override_constants/separation = 4
+
+[node name="1" type="TextureRect" parent="CanvasLayer/PlayerLives"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="2" type="TextureRect" parent="CanvasLayer/PlayerLives"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="3" type="TextureRect" parent="CanvasLayer/PlayerLives"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="BombsLeft" type="HBoxContainer" parent="CanvasLayer"]
+offset_left = 264.0
+offset_top = 840.0
+offset_right = 404.0
+offset_bottom = 872.0
+scale = Vector2(0.75, 0.75)
+theme_override_constants/separation = 4
+
+[node name="1" type="TextureRect" parent="CanvasLayer/BombsLeft"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="2" type="TextureRect" parent="CanvasLayer/BombsLeft"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[node name="3" type="TextureRect" parent="CanvasLayer/BombsLeft"]
+layout_mode = 2
+texture = ExtResource("6_12fps")
+stretch_mode = 2
+
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
+[connection signal="timeout" from="BossManager/attack3" to="BossManager" method="_on_attack_3_timeout"]
+[connection signal="timeout" from="BossManager/attack4" to="BossManager" method="_on_attack_4_timeout"]
+[connection signal="timeout" from="CanvasLayer/Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="CanvasLayer/GameOverScreen/Panel/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CanvasLayer/GameOverScreen/Panel/RageQuit" to="." method="_on_rage_quit_pressed"]

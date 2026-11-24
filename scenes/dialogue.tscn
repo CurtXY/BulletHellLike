@@ -1,0 +1,78 @@
+[gd_scene load_steps=6 format=3 uid="uid://b1diu3ofiq25t"]
+
+[ext_resource type="Texture2D" uid="uid://dcwknewfft8ve" path="res://assets/Terrain.png" id="1_jlecb"]
+[ext_resource type="Script" path="res://scripts/dialogue.gd" id="1_xpstv"]
+[ext_resource type="Texture2D" uid="uid://dklh7h1ry6eyk" path="res://assets/Player.png" id="2_on3dj"]
+[ext_resource type="FontFile" uid="uid://cofvm2ukypl4w" path="res://assets/ZhiMangXing-Regular.ttf" id="4_ssf2k"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_o476v"]
+font = ExtResource("4_ssf2k")
+font_size = 80
+
+[node name="Dialogue" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xpstv")
+
+[node name="Terrain" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_jlecb")
+
+[node name="Boss" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 552.0
+offset_top = -96.0
+offset_right = 584.0
+offset_bottom = -64.0
+scale = Vector2(3, 3)
+texture = ExtResource("2_on3dj")
+
+[node name="Player" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 768.0
+offset_right = 632.0
+offset_bottom = 808.0
+texture = ExtResource("2_on3dj")
+
+[node name="DialogBox" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 184.0
+offset_top = 40.0
+offset_right = 1008.0
+offset_bottom = 864.0
+
+[node name="PlayerDialog" type="TextureRect" parent="DialogBox"]
+layout_mode = 0
+offset_top = 304.0
+offset_right = 392.0
+offset_bottom = 816.0
+
+[node name="BossDialog" type="TextureRect" parent="DialogBox"]
+layout_mode = 0
+offset_left = 456.0
+offset_top = 304.0
+offset_right = 824.0
+offset_bottom = 816.0
+
+[node name="Panel" type="PanelContainer" parent="DialogBox"]
+visible = false
+layout_mode = 0
+offset_top = 616.0
+offset_right = 832.0
+offset_bottom = 824.0
+
+[node name="DialogText" type="Label" parent="DialogBox/Panel"]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_o476v")
+vertical_alignment = 1
+autowrap_mode = 2

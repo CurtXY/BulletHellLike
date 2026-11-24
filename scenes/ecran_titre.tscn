@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://7sccmsf0o4ph"]
+
+[ext_resource type="Script" path="res://scripts/EcranTitre.gd" id="1_gdtir"]
+[ext_resource type="Texture2D" uid="uid://cvgajvhnt1t1b" path="res://assets/title.png" id="2_ncsxn"]
+[ext_resource type="FontFile" uid="uid://cofvm2ukypl4w" path="res://assets/ZhiMangXing-Regular.ttf" id="3_io0po"]
+[ext_resource type="Script" path="res://scripts/RichTextLabel.gd" id="4_d1f4e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1toum"]
+font = ExtResource("3_io0po")
+font_size = 128
+font_color = Color(1, 0.666667, 1, 1)
+
+[node name="EcranTitre" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gdtir")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 2
+offset_right = 1200.0
+offset_bottom = 900.0
+texture = ExtResource("2_ncsxn")
+
+[node name="RichTextLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 464.0
+offset_right = 1080.0
+offset_bottom = 666.0
+text = "Press space to play"
+label_settings = SubResource("LabelSettings_1toum")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_d1f4e")
+
+[node name="Timer" type="Timer" parent="RichTextLabel"]
+wait_time = 1.5
+autostart = true
+
+[connection signal="timeout" from="RichTextLabel/Timer" to="RichTextLabel" method="_on_timer_timeout"]

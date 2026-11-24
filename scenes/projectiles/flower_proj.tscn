@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://b8e42yj5lypfj"]
+
+[ext_resource type="Script" path="res://scripts/projectiles/flower_proj.gd" id="1_522qg"]
+[ext_resource type="Texture2D" uid="uid://u2vmwskydh3p" path="res://assets/projectiles/Projectile.png" id="2_hwpxc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2fuul"]
+radius = 3.0
+height = 14.0
+
+[node name="FlowerProj" type="Node2D" groups=["BossProj"]]
+script = ExtResource("1_522qg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_hwpxc")
+flip_v = true
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_2fuul")
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
